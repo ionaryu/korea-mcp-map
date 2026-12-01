@@ -69,6 +69,24 @@ curl -s https://cdn.jsdelivr.net/gh/ionaryu/korea-mcp-map@main/data/index.json
 
 MCP 서버를 만들 때는 `data/index.json` 하나만 읽으면 된다. 항목이 늘어도 인덱스는 요약 필드만 담으므로 로드 비용이 작다.
 
+## MCP 서버로 쓰기
+
+`server/mcp-server.mjs` 는 이 데이터를 MCP 도구로 노출한다. 의존성 없는 stdio 서버다.
+
+| 도구 | 하는 일 |
+| --- | --- |
+| `find_mcp` | 조건(질의어·운영 주체·분야·인증·상태)으로 찾기. **순위 없음** |
+| `get_mcp` | 항목 1건의 전체 기록 |
+| `check_status` | 지금 이 순간 직접 호출해 확인 |
+| `get_setup` | 클라이언트별 설정 블록 생성 |
+
+```bash
+node server/mcp-server.mjs        # stdio MCP 서버
+node scripts/smoke-mcp.mjs        # 스모크 테스트
+```
+
+DSH 연결 블록과 설계 원칙은 [server/README.md](server/README.md) 에 있다.
+
 ## 데이터 구조
 
 ```
