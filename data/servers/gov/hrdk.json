@@ -31,8 +31,8 @@
   "rateLimit": "30회/60초",
   "status": {
     "state": "alive",
-    "lastOk": "2026-12-01T13:33:17.976Z",
-    "lastChecked": "2026-12-01T13:33:17.976Z",
+    "lastOk": "2026-12-01T13:36:08.058Z",
+    "lastChecked": "2026-12-01T13:36:08.058Z",
     "lastError": null,
     "failures7d": 0
   },
