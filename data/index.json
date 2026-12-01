@@ -1,0 +1,175 @@
+{
+  "latestCheckedAt": "2026-12-01T13:33:17.976Z",
+  "note": "이 파일은 scripts/build-index.mjs 가 생성한다. 직접 편집하지 않는다. 빌드 시각을 넣지 않아 같은 데이터에서 같은 바이트가 나온다.",
+  "counts": {
+    "total": 6,
+    "alive": 2,
+    "measured": 2,
+    "byOperator": {
+      "gov": 1,
+      "public-inst": 1,
+      "local-gov": 2,
+      "kit": 2,
+      "community": 0
+    }
+  },
+  "servers": [
+    {
+      "id": "law-moleg",
+      "name": "법제처 OPEN LAW MCP",
+      "summary": "국가법령정보센터의 법령·판례·조례를 조문 원문과 출처로 제공하고, 인용 검증까지 수행한다.",
+      "operator": {
+        "type": "gov",
+        "name": "법제처"
+      },
+      "domain": [
+        "law"
+      ],
+      "transport": "http",
+      "endpoint": "https://www.law.go.kr/lawmcp",
+      "auth": "none",
+      "readOnly": true,
+      "toolsMeasured": 24,
+      "toolsClaimed": 10,
+      "state": "alive",
+      "checkedAt": "2026-12-01T13:33:17.976Z",
+      "rateLimit": null,
+      "license": "unknown",
+      "method": "probe",
+      "path": "data/servers/gov/law-moleg.json"
+    },
+    {
+      "id": "hrdk",
+      "name": "HRDK 데이터Talk",
+      "summary": "한국산업인력공단의 국가자격·NCS·해외취업·일학습병행·명장·외국인고용(EPS) 데이터를 45개 도구로 제공한다.",
+      "operator": {
+        "type": "public-inst",
+        "name": "한국산업인력공단"
+      },
+      "domain": [
+        "labor",
+        "education",
+        "public-data"
+      ],
+      "transport": "http",
+      "endpoint": "https://openapi.hrdkorea.or.kr/mcp",
+      "auth": "none",
+      "readOnly": true,
+      "toolsMeasured": 45,
+      "toolsClaimed": 41,
+      "state": "alive",
+      "checkedAt": "2026-12-01T13:33:17.976Z",
+      "rateLimit": "30회/60초",
+      "license": "unknown",
+      "method": "probe",
+      "path": "data/servers/gov/hrdk.json"
+    },
+    {
+      "id": "seoul-citydata",
+      "name": "서울 실시간 도시데이터 MCP",
+      "summary": "121개 주요 지역의 실시간 인구 혼잡도·대중교통·기상·문화행사 데이터를 제공한다. 한국 최초의 공공데이터 공식 MCP.",
+      "operator": {
+        "type": "local-gov",
+        "name": "서울특별시"
+      },
+      "domain": [
+        "public-data",
+        "map",
+        "weather",
+        "other"
+      ],
+      "transport": "http",
+      "endpoint": null,
+      "auth": "oauth",
+      "readOnly": true,
+      "toolsMeasured": null,
+      "toolsClaimed": null,
+      "state": "unknown",
+      "checkedAt": null,
+      "rateLimit": null,
+      "license": "unknown",
+      "method": "reported",
+      "path": "data/servers/local/seoul-citydata.json"
+    },
+    {
+      "id": "hwaseong-city",
+      "name": "화성MCP",
+      "summary": "버스 도착·쓰레기 배출·대기질·복지·조례·공영주차장 등 8종 생활정보를 안내하고, 시 통합예약시스템에 대신 예약 신청까지 수행한다.",
+      "operator": {
+        "type": "local-gov",
+        "name": "화성시"
+      },
+      "domain": [
+        "public-data",
+        "other"
+      ],
+      "transport": "http",
+      "endpoint": null,
+      "auth": "unknown",
+      "readOnly": false,
+      "toolsMeasured": null,
+      "toolsClaimed": 8,
+      "state": "unknown",
+      "checkedAt": null,
+      "rateLimit": null,
+      "license": "unknown",
+      "method": "reported",
+      "path": "data/servers/local/hwaseong-city.json"
+    },
+    {
+      "id": "koomook-data-go",
+      "name": "data-go-mcp-servers (Koomook)",
+      "summary": "data.go.kr 오픈API 6종을 개별 PyPI 패키지로 감싼 MCP 서버 모음: 사업자등록 진위·국민연금 사업장·나라장터·기업 재무정보·대통령 연설문·MSDS.",
+      "operator": {
+        "type": "kit",
+        "name": "Koomook"
+      },
+      "domain": [
+        "public-data",
+        "procurement",
+        "business",
+        "finance",
+        "health",
+        "other"
+      ],
+      "transport": "stdio",
+      "endpoint": null,
+      "auth": "api-key",
+      "readOnly": null,
+      "toolsMeasured": null,
+      "toolsClaimed": 6,
+      "state": "unknown",
+      "checkedAt": null,
+      "rateLimit": null,
+      "license": "Apache-2.0",
+      "method": "reported",
+      "path": "data/servers/kit/koomook-data-go.json"
+    },
+    {
+      "id": "leokim90-gov-data",
+      "name": "gov-data-mcp (leokim90)",
+      "summary": "중기부 사업공고·나라장터 입찰·정부24 혜택·기업마당 지원사업·중소벤처24 공고를 6개 도구로 묶은 npm 패키지.",
+      "operator": {
+        "type": "kit",
+        "name": "leokim90"
+      },
+      "domain": [
+        "business",
+        "procurement",
+        "public-data"
+      ],
+      "transport": "stdio",
+      "endpoint": null,
+      "auth": "api-key",
+      "readOnly": true,
+      "toolsMeasured": null,
+      "toolsClaimed": 6,
+      "state": "unknown",
+      "checkedAt": null,
+      "rateLimit": null,
+      "license": "MIT",
+      "method": "reported",
+      "path": "data/servers/kit/leokim90-gov-data.json"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# 한국 MCP 지도
+
+> 한국 공공데이터·행정·생활 도메인의 MCP 서버를 직접 호출해 확인한 값으로 기록한다.
+> 목록이 아니라 계측기다. 순위를 매기지 않고, 안전성을 평가하지 않는다.
+
+## 이 데이터를 읽는 방법
+
+- 요약 인덱스: https://raw.githubusercontent.com/<owner>/korea-mcp-map/main/data/index.json
+- 항목 상세: `data/servers/<operator>/<id>.json`
+- 스키마: `schema/server.schema.json`
+
+## 필드 의미
+
+- `tools.measured` — 이 저장소가 `tools/list`를 호출해 센 도구 수. `null`이면 미측정
+- `tools.claimed` — 운영 주체가 문서에 적은 도구 수. `measured`와 다르면 둘 다 기록한다
+- `status.state` — `alive`(최근 측정에서 응답함) / `unknown`(공개 주소가 없거나 인증 필요, 중단 아님) / `dead`(연결 실패 누적 또는 운영 종료 확인)
+- `auth.type` — `none` / `api-key` / `oauth` / `unknown`
+- `readOnly` — 서버가 주장한 값. `false`면 외부 상태를 바꾸는 도구가 있다
+- `verification.method` — `probe`(직접 호출) / `reported`(보도·공식 페이지 근거, 미실측)
+
+## 사용 규칙
+
+1. `data/index.json` 하나만 읽으면 전체 요약을 얻는다. 상세는 해당 파일만 받는다
+2. `state: unknown`을 "없음"으로 해석하지 않는다. 우리가 확인하지 못했다는 뜻이다
+3. 순위를 만들지 않는다. 정렬이 필요하면 `checkedAt`이나 조건 일치로 직접 정렬한다
+4. 인용할 때는 `checkedAt`을 함께 적는다. 이 값은 측정 시점의 스냅샷이다
+
+## 라이선스
+
+CC0 1.0. 출처 표기 없이 재사용 가능하다. 각 서버의 응답 데이터는 해당 운영 주체의 것이다.

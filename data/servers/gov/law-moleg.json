@@ -1,0 +1,50 @@
+{
+  "id": "law-moleg",
+  "name": "법제처 OPEN LAW MCP",
+  "summary": "국가법령정보센터의 법령·판례·조례를 조문 원문과 출처로 제공하고, 인용 검증까지 수행한다.",
+  "operator": {
+    "type": "gov",
+    "name": "법제처"
+  },
+  "domain": [
+    "law"
+  ],
+  "transport": "http",
+  "endpoint": "https://www.law.go.kr/lawmcp",
+  "install": {
+    "note": "인증 불필요. streamable-http 서버로 주소만 등록한다.",
+    "dsh": "- insert:\n    - id: mcp-law-moleg\n      name: \"@deepseek-ai/dsh-mcp-client\"\n      config:\n        serverName: law-moleg\n        transport: streamable-http\n        url: https://www.law.go.kr/lawmcp",
+    "claudeCode": "claude mcp add --scope user --transport http law-mcp https://www.law.go.kr/lawmcp",
+    "chatgptClaude": "커넥터/플러그인 추가에서 URL https://www.law.go.kr/lawmcp, 인증은 \"없음\"을 선택한다."
+  },
+  "auth": {
+    "type": "none",
+    "note": "로그인·인증키 불필요(공식 연결 가이드)."
+  },
+  "tools": {
+    "measured": 24,
+    "claimed": 10,
+    "checkedAt": "2026-12-01"
+  },
+  "readOnly": true,
+  "rateLimit": null,
+  "status": {
+    "state": "alive",
+    "lastOk": "2026-12-01T13:33:17.976Z",
+    "lastChecked": "2026-12-01T13:33:17.976Z",
+    "lastError": null,
+    "failures7d": 0
+  },
+  "verification": {
+    "method": "probe",
+    "by": "scripts/probe.mjs",
+    "note": "tools/list 실호출로 24개 확인. 릴리스 노트는 24개, 연결 가이드는 10개로 적어 문서 간 불일치가 있다."
+  },
+  "sources": [
+    "https://open.law.go.kr/LSO/mcp/mcpRelease.do",
+    "https://open.law.go.kr/LSO/mcp/mcpConnectGuide.do",
+    "https://moleg.go.kr/board.es?act=view&bid=0048&list_no=160937&mid=a10501000000&nPage=1"
+  ],
+  "license": "unknown",
+  "notes": "verify_citations가 답변의 조문 인용 실존 여부와 형량·금액 일치를 대조한다. get_law_as_of_date로 기준일 시행본을 조회한다. 2027-07 생성형 AI 법령검색 개통 예정."
+}

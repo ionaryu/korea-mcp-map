@@ -1,0 +1,33 @@
+{
+  "id": "hwaseong-city",
+  "name": "화성MCP",
+  "summary": "버스 도착·쓰레기 배출·대기질·복지·조례·공영주차장 등 8종 생활정보를 안내하고, 시 통합예약시스템에 대신 예약 신청까지 수행한다.",
+  "operator": { "type": "local-gov", "name": "화성시" },
+  "domain": ["public-data", "other"],
+  "transport": "http",
+  "endpoint": null,
+  "install": {
+    "note": "공개 엔드포인트가 확인되지 않았다. 2026년 하반기 시범 운영 예정."
+  },
+  "auth": { "type": "unknown", "note": "미확인." },
+  "tools": { "measured": null, "claimed": 8, "checkedAt": null },
+  "readOnly": false,
+  "rateLimit": null,
+  "status": {
+    "state": "unknown",
+    "lastOk": null,
+    "lastChecked": null,
+    "lastError": null,
+    "failures7d": null
+  },
+  "verification": {
+    "method": "reported",
+    "by": "연합뉴스 2026-10-27",
+    "note": "공개 주소가 없어 probe 대상이 아니다."
+  },
+  "sources": [
+    "https://www.yna.co.kr/view/AKR20261027163800061"
+  ],
+  "license": "unknown",
+  "notes": "확인된 정부 MCP 중 유일한 실행형(readOnly=false). 이용자 동의를 받아 예약을 완료하는 흐름을 10/22 시연회에서 공개했다. 내년 서비스 연계 확대 방침."
+}

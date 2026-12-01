@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Korea MCP Map server entry",
+  "description": "한국 MCP 서버 1건. 주장(claimed)과 실측(measured)을 분리해 기록한다.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "operator",
+    "domain",
+    "transport",
+    "auth",
+    "readOnly",
+    "status",
+    "verification",
+    "sources",
+    "license"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "저장소 안에서 유일한 식별자."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "operator": {
+      "type": "object",
+      "required": ["type", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": ["gov", "public-inst", "local-gov", "kit", "community"],
+          "description": "gov=중앙부처, public-inst=공공기관, local-gov=지자체, kit=배포형 키트, community=개인·커뮤니티."
+        },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "domain": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "law",
+          "public-data",
+          "labor",
+          "finance",
+          "procurement",
+          "business",
+          "weather",
+          "map",
+          "health",
+          "education",
+          "tourism",
+          "other"
+        ]
+      }
+    },
+    "transport": { "enum": ["http", "stdio"] },
+    "endpoint": {
+      "type": ["string", "null"],
+      "description": "transport=http 이고 공개 주소가 확인된 경우에만 값이 있다."
+    },
+    "install": {
+      "type": "object",
+      "description": "클라이언트별 복붙 가능한 설치 블록.",
+      "additionalProperties": { "type": "string" }
+    },
+    "auth": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["none", "api-key", "oauth", "unknown"] },
+        "note": { "type": "string" }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "measured": { "type": ["integer", "null"], "minimum": 0 },
+        "claimed": { "type": ["integer", "null"], "minimum": 0 },
+        "checkedAt": { "type": ["string", "null"] }
+      }
+    },
+    "readOnly": {
+      "type": ["boolean", "null"],
+      "description": "false면 외부 시스템 상태를 바꾸는 도구가 있다. null은 미확인."
+    },
+    "rateLimit": { "type": ["string", "null"] },
+    "status": {
+      "type": "object",
+      "required": ["state", "lastOk", "lastChecked"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "enum": ["alive", "unknown", "dead"] },
+        "lastOk": { "type": ["string", "null"] },
+        "lastChecked": { "type": ["string", "null"] },
+        "lastError": { "type": ["string", "null"] },
+        "failures7d": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["method"],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": ["probe", "reported"],
+          "description": "probe=이 저장소가 직접 호출해 확인. reported=보도·공식 페이지 근거이며 실측하지 않음."
+        },
+        "by": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "license": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}

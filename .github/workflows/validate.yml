@@ -1,0 +1,25 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate entries and regenerate index
+        run: node scripts/build-index.mjs
+      - name: Check that generated files are committed
+        run: |
+          if [ -n "$(git status --porcelain data/index.json README.md)" ]; then
+            echo "data/index.json 또는 README.md 가 생성물과 다릅니다."
+            echo "node scripts/build-index.mjs 를 실행하고 결과를 커밋하세요."
+            git --no-pager diff -- data/index.json README.md
+            exit 1
+          fi

@@ -1,0 +1,49 @@
+{
+  "id": "hrdk",
+  "name": "HRDK 데이터Talk",
+  "summary": "한국산업인력공단의 국가자격·NCS·해외취업·일학습병행·명장·외국인고용(EPS) 데이터를 45개 도구로 제공한다.",
+  "operator": {
+    "type": "public-inst",
+    "name": "한국산업인력공단"
+  },
+  "domain": [
+    "labor",
+    "education",
+    "public-data"
+  ],
+  "transport": "http",
+  "endpoint": "https://openapi.hrdkorea.or.kr/mcp",
+  "install": {
+    "note": "인증 불필요. 루트 /mcp는 45개 전체를, 하위 경로는 영역별 도구만 노출한다.",
+    "dsh": "- insert:\n    - id: mcp-hrdk\n      name: \"@deepseek-ai/dsh-mcp-client\"\n      config:\n        serverName: hrdk\n        transport: streamable-http\n        url: https://openapi.hrdkorea.or.kr/mcp",
+    "subEndpoints": "/mcp/qual=8, /mcp/overseas=10, /mcp/ncs=6, /mcp/dual=7, /mcp/master=4, /mcp/eps=7"
+  },
+  "auth": {
+    "type": "none",
+    "note": "인증키·회원가입·설치 없이 서버 주소만 등록한다."
+  },
+  "tools": {
+    "measured": 45,
+    "claimed": 41,
+    "checkedAt": "2026-12-01"
+  },
+  "readOnly": true,
+  "rateLimit": "30회/60초",
+  "status": {
+    "state": "alive",
+    "lastOk": "2026-12-01T13:33:17.976Z",
+    "lastChecked": "2026-12-01T13:33:17.976Z",
+    "lastError": null,
+    "failures7d": 0
+  },
+  "verification": {
+    "method": "probe",
+    "by": "scripts/probe.mjs",
+    "note": "tools/list 실호출로 45개·readOnlyHint 전수 확인. 소개 페이지는 41개로 적어 문서가 뒤처져 있다."
+  },
+  "sources": [
+    "https://openapi.hrdkorea.or.kr/mcp.html"
+  ],
+  "license": "unknown",
+  "notes": "루트 전용 3개(recommend_qualifications, build_career_roadmap, check_legal_requirements)는 경력·직무를 NCS와 자격에 연결하고 법정 선임요건까지 대조한다. 2026-08-18 개시. search_ncs 첫 호출은 데이터 수집으로 느리다."
+}

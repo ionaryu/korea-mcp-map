@@ -1,0 +1,37 @@
+{
+  "id": "koomook-data-go",
+  "name": "data-go-mcp-servers (Koomook)",
+  "summary": "data.go.kr 오픈API 6종을 개별 PyPI 패키지로 감싼 MCP 서버 모음: 사업자등록 진위·국민연금 사업장·나라장터·기업 재무정보·대통령 연설문·MSDS.",
+  "operator": { "type": "kit", "name": "Koomook" },
+  "domain": ["public-data", "procurement", "business", "finance", "health", "other"],
+  "transport": "stdio",
+  "endpoint": null,
+  "install": {
+    "note": "패키지마다 별도 프로세스로 등록한다. data.go.kr 인증키는 계정 단위로 발급되므로 같은 키를 넣으면 된다.",
+    "uvx": "uvx data-go-mcp.nts-business-verification@latest",
+    "dsh": "- insert:\n    - id: mcp-datago-nts\n      name: \"@deepseek-ai/dsh-mcp-client\"\n      config:\n        serverName: datago-nts\n        transport: stdio\n        command: uvx\n        args: [ \"data-go-mcp.nts-business-verification@latest\" ]\n        env: { API_KEY: \"${credential:DATA_GO_KR_KEY}\" }",
+    "packages": "nps-business-enrollment, nts-business-verification, pps-narajangteo, fsc-financial-info, presidential-speeches, msds-chemical-info"
+  },
+  "auth": { "type": "api-key", "note": "data.go.kr 인증키 필수. 키가 없으면 API_KEY 환경변수 누락으로 예외가 발생한다(하드 실패)." },
+  "tools": { "measured": null, "claimed": 6, "checkedAt": null },
+  "readOnly": null,
+  "rateLimit": null,
+  "status": {
+    "state": "unknown",
+    "lastOk": null,
+    "lastChecked": null,
+    "lastError": null,
+    "failures7d": null
+  },
+  "verification": {
+    "method": "reported",
+    "by": "저장소 README·소스 대조",
+    "note": "stdio 서버라 원격 probe 대상이 아니다. 각 서버 도구 수는 패키지 문서 기준."
+  },
+  "sources": [
+    "https://github.com/Koomook/data-go-mcp-servers",
+    "https://pypi.org/project/data-go-mcp.nps-business-enrollment"
+  ],
+  "license": "Apache-2.0",
+  "notes": "6개 중 5개(nts·nps·pps·presidential-speeches·msds)는 국내 목록에서 유일하다. fsc-financial-info는 DART 계열과 중복. 2025-09-16 이후 커밋 없음."
+}

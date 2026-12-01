@@ -1,0 +1,36 @@
+{
+  "id": "leokim90-gov-data",
+  "name": "gov-data-mcp (leokim90)",
+  "summary": "중기부 사업공고·나라장터 입찰·정부24 혜택·기업마당 지원사업·중소벤처24 공고를 6개 도구로 묶은 npm 패키지.",
+  "operator": { "type": "kit", "name": "leokim90" },
+  "domain": ["business", "procurement", "public-data"],
+  "transport": "stdio",
+  "endpoint": null,
+  "install": {
+    "note": "키가 없는 출처는 예외 없이 빈 배열을 반환한다. data.go.kr 키 하나로 6개 중 3개가 동작한다.",
+    "npx": "npx -y @leokim90/gov-data-mcp",
+    "env": "DATA_GO_KR_SERVICE_KEY, BIZINFO_API_KEY, SMES_API_KEY"
+  },
+  "auth": { "type": "api-key", "note": "data.go.kr(3계열 커버) + 기업마당 + 중소벤처24 키. 모두 무료 발급." },
+  "tools": { "measured": null, "claimed": 6, "checkedAt": null },
+  "readOnly": true,
+  "rateLimit": null,
+  "status": {
+    "state": "unknown",
+    "lastOk": null,
+    "lastChecked": null,
+    "lastError": null,
+    "failures7d": null
+  },
+  "verification": {
+    "method": "reported",
+    "by": "npm 레지스트리·저장소 대조",
+    "note": "stdio 서버라 원격 probe 대상이 아니다."
+  },
+  "sources": [
+    "https://github.com/leokim90/gov-data-mcp",
+    "https://registry.npmjs.org/@leokim90/gov-data-mcp/latest"
+  ],
+  "license": "MIT",
+  "notes": "npm 최신 0.1.7(2026-07)로 저장소 활동(2026-09-17)보다 배포가 뒤처져 있다. 키 결손 시 빈 배열로 열화되는 설계가 Koomook의 하드 실패와 대조된다."
+}
