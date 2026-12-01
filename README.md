@@ -58,13 +58,13 @@
 
 ```bash
 # 전체 요약 (기계용, 수백 KB 이하)
-curl -s https://raw.githubusercontent.com/<owner>/korea-mcp-map/main/data/index.json
+curl -s https://raw.githubusercontent.com/ionaryu/korea-mcp-map/main/data/index.json
 
 # 상세 (항목 1건 = 파일 1개)
-curl -s https://raw.githubusercontent.com/<owner>/korea-mcp-map/main/data/servers/gov/law-moleg.json
+curl -s https://raw.githubusercontent.com/ionaryu/korea-mcp-map/main/data/servers/gov/law-moleg.json
 
 # CDN 미러 (캐시·속도·버전 고정)
-curl -s https://cdn.jsdelivr.net/gh/<owner>/korea-mcp-map@main/data/index.json
+curl -s https://cdn.jsdelivr.net/gh/ionaryu/korea-mcp-map@main/data/index.json
 ```
 
 MCP 서버를 만들 때는 `data/index.json` 하나만 읽으면 된다. 항목이 늘어도 인덱스는 요약 필드만 담으므로 로드 비용이 작다.
