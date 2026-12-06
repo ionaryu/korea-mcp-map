@@ -31,9 +31,9 @@
   "status": {
     "state": "alive",
     "lastOk": "2026-12-05T22:15:43.963Z",
-    "lastChecked": "2026-12-05T22:15:43.963Z",
-    "lastError": null,
-    "failures7d": 0
+    "lastChecked": "2026-12-06T22:21:12.675Z",
+    "lastError": "fetch failed",
+    "failures7d": 1
   },
   "verification": {
     "method": "probe",
