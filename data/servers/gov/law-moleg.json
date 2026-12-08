@@ -24,16 +24,16 @@
   "tools": {
     "measured": 24,
     "claimed": 10,
-    "checkedAt": "2026-12-05"
+    "checkedAt": "2026-12-08"
   },
   "readOnly": true,
   "rateLimit": null,
   "status": {
     "state": "alive",
-    "lastOk": "2026-12-05T22:15:43.963Z",
-    "lastChecked": "2026-12-06T22:21:12.675Z",
-    "lastError": "fetch failed",
-    "failures7d": 1
+    "lastOk": "2026-12-08T04:17:10.540Z",
+    "lastChecked": "2026-12-08T04:17:10.540Z",
+    "lastError": null,
+    "failures7d": 0
   },
   "verification": {
     "method": "probe",
