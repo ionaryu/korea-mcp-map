@@ -1,5 +1,5 @@
 {
-  "latestCheckedAt": "2026-12-08T04:17:10.540Z",
+  "latestCheckedAt": "2026-12-09T01:16:57.378Z",
   "note": "이 파일은 scripts/build-index.mjs 가 생성한다. 직접 편집하지 않는다. 빌드 시각을 넣지 않아 같은 데이터에서 같은 바이트가 나온다.",
   "counts": {
     "total": 6,
@@ -32,7 +32,7 @@
       "toolsMeasured": 24,
       "toolsClaimed": 10,
       "state": "alive",
-      "checkedAt": "2026-12-08T04:17:10.540Z",
+      "checkedAt": "2026-12-09T01:16:57.378Z",
       "rateLimit": null,
       "license": "unknown",
       "method": "probe",
@@ -58,7 +58,7 @@
       "toolsMeasured": 45,
       "toolsClaimed": 41,
       "state": "alive",
-      "checkedAt": "2026-12-08T04:17:10.540Z",
+      "checkedAt": "2026-12-09T01:16:57.378Z",
       "rateLimit": "30회/60초",
       "license": "unknown",
       "method": "probe",
