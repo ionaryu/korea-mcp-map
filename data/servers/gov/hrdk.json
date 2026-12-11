@@ -25,14 +25,14 @@
   "tools": {
     "measured": 45,
     "claimed": 41,
-    "checkedAt": "2026-12-10"
+    "checkedAt": "2026-12-11"
   },
   "readOnly": true,
   "rateLimit": "30회/60초",
   "status": {
     "state": "alive",
-    "lastOk": "2026-12-10T05:39:38.268Z",
-    "lastChecked": "2026-12-10T05:39:38.268Z",
+    "lastOk": "2026-12-11T07:35:35.624Z",
+    "lastChecked": "2026-12-11T07:35:35.624Z",
     "lastError": null,
     "failures7d": 0
   },
