@@ -33,8 +33,8 @@
 
 | 서버 | 운영 주체 | 분야 | 인증 | 도구(실측/표기) | 상태 | 확인일 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [법제처 OPEN LAW MCP](https://www.law.go.kr/lawmcp) | 법제처 | 법령 | 없음 | 24 / 10 | ✅ 가동 | 2026-12-11 |
-| [HRDK 데이터Talk](https://openapi.hrdkorea.or.kr/mcp) | 한국산업인력공단 | 고용·노동, 교육, 공공데이터 | 없음 | 45 / 41 | ✅ 가동 | 2026-12-11 |
+| [법제처 OPEN LAW MCP](https://www.law.go.kr/lawmcp) | 법제처 | 법령 | 없음 | 24 / 10 | ✅ 가동 | 2026-12-12 |
+| [HRDK 데이터Talk](https://openapi.hrdkorea.or.kr/mcp) | 한국산업인력공단 | 고용·노동, 교육, 공공데이터 | 없음 | 45 / 41 | ✅ 가동 | 2026-12-12 |
 | [서울 실시간 도시데이터 MCP](https://www.seoul.go.kr/news/news_report.do?nttNo=461449) | 서울특별시 | 공공데이터, 지도, 날씨, 기타 | OAuth | — / — | ❔ 미확인 | — |
 | [화성MCP](https://www.yna.co.kr/view/AKR20261027163800061) | 화성시 | 공공데이터, 기타 | 미확인 | — / 8 | ❔ 미확인 | — |
 | [data-go-mcp-servers (Koomook)](https://github.com/Koomook/data-go-mcp-servers) | Koomook | 공공데이터, 조달, 사업·기업, 금융, 보건, 기타 | API 키 | — / 6 | ❔ 미확인 | — |
